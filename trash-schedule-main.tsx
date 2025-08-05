@@ -1,24 +1,15 @@
 export default async function(req: Request): Promise<Response> {
-  // Configuration data (hardcoded from original config.json)
-  const config = {
-    startDate: "2024-01-01",
-    startDateStatus: "trash and recycling",
-    endDate: "2025-12-31",
-    holidays: [
-      "2024-01-01",
-      "2024-05-27", 
-      "2024-07-04",
-      "2024-09-02",
-      "2024-11-28",
-      "2024-12-25",
-      "2025-01-01",
-      "2025-05-26",
-      "2025-07-04", 
-      "2025-09-01",
-      "2025-11-27",
-      "2025-12-25"
-    ]
-  };
+  // Read configuration from config.json file
+  let config;
+  try {
+    const configFile = await Deno.readTextFile("./config.json");
+    config = JSON.parse(configFile);
+  } catch (error) {
+    return new Response(JSON.stringify({ error: "Could not read config.json" }), {
+      status: 500,
+      headers: { "Content-Type": "application/json" }
+    });
+  }
 
   // Helper to format date for ICS (YYYYMMDD)
   function formatICSDate(date: Date): string {
