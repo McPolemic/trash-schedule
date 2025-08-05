@@ -1,15 +1,6 @@
+import config from "./config.json" with { type: "json" };
+
 export default async function(req: Request): Promise<Response> {
-  // Read configuration from config.json file
-  let config;
-  try {
-    const configFile = await Deno.readTextFile("./config.json");
-    config = JSON.parse(configFile);
-  } catch (error) {
-    return new Response(JSON.stringify({ error: "Could not read config.json" }), {
-      status: 500,
-      headers: { "Content-Type": "application/json" }
-    });
-  }
 
   // Helper to format date for ICS (YYYYMMDD)
   function formatICSDate(date: Date): string {
